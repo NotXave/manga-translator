@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Manga Translator</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      background: #1a1a2e;
+      color: #eee;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #2a2a45;
+    }
+    header h1 { font-size: 15px; margin: 0; flex: 1; }
+    #server-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #555;
+    }
+    #server-dot.online { background: #4caf50; }
+    .tabs { display: flex; border-bottom: 1px solid #2a2a45; }
+    .tab-button {
+      flex: 1; padding: 8px; background: none; border: none;
+      color: #888; cursor: pointer; font-size: 12px;
+    }
+    .tab-button.active { color: #8ab4f8; border-bottom: 2px solid #8ab4f8; }
+    .tab { display: none; padding: 12px 14px; }
+    .tab.active { display: block; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; margin-bottom: 3px; color: #aaa; font-size: 11px; }
+    select, input[type="text"] {
+      width: 100%; padding: 5px 6px; background: #16162a;
+      color: #eee; border: 1px solid #2a2a45; border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .mode-row { display: flex; gap: 6px; }
+    .mode-btn {
+      flex: 1; padding: 7px 4px; background: #16162a; color: #aaa;
+      border: 1px solid #2a2a45; border-radius: 6px; cursor: pointer; font-size: 12px;
+    }
+    .mode-btn.active { background: #26264d; color: #8ab4f8; border-color: #8ab4f8; }
+    .hint { color: #666; font-size: 11px; margin-top: 2px; }
+    button.action {
+      width: 100%; padding: 7px; margin-top: 6px; background: #26264d;
+      color: #8ab4f8; border: 1px solid #2a2a45; border-radius: 6px; cursor: pointer;
+    }
+    .vocab-item { padding: 6px 0; border-bottom: 1px solid #22223a; }
+    .word-row { display: flex; justify-content: space-between; }
+    .word { font-weight: 600; }
+    .count { color: #666; font-size: 11px; }
+    .translation { color: #8ab4f8; }
+    .context { color: #777; font-size: 11px; }
+    #vocab-list { max-height: 260px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Manga Translator</h1>
+    <div id="server-dot" title="OCR server: offline"></div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-button active" data-tab="settings">Settings</button>
+    <button class="tab-button" data-tab="vocabulary">Word list <span id="vocab-count"></span></button>
+  </div>
+
+  <div id="tab-settings" class="tab active">
+    <div class="field">
+      <label>Mode</label>
+      <div class="mode-row">
+        <button class="mode-btn" data-mode="off">Off</button>
+        <button class="mode-btn" data-mode="words">Word click</button>
+        <button class="mode-btn" data-mode="full">Full page</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="source-lang">Manga language (source)</label>
+      <select id="source-lang"></select>
+    </div>
+    <div class="field">
+      <label for="reading-lang">Translate manga into (reading language)</label>
+      <select id="reading-lang"></select>
+      <div class="hint">Full-page overlays and word clicks on the original text use this.</div>
+    </div>
+    <div class="field">
+      <label for="native-lang">Native language</label>
+      <select id="native-lang"></select>
+      <div class="hint">Clicking words of the translated text shows them in this language.</div>
+    </div>
+    <div class="field">
+      <label for="primary-translation">Primary translation source</label>
+      <select id="primary-translation">
+        <option value="google">Google Translate</option>
+        <option value="reverso">Reverso Context</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="tab-vocabulary" class="tab">
+    <div id="vocab-list"></div>
+    <button class="action" id="export-csv">Export CSV</button>
+    <button class="action" id="clear-vocab">Clear word list</button>
+  </div>
+
+  <script type="module" src="./popup.ts"></script>
+</body>
+</html>

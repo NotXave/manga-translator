@@ -1,0 +1,6 @@
+node_modules/
+.output/
+.wxt/
+server/.venv/
+server/test_ocr_result.json
+__pycache__/
